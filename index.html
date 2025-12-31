@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy New Year Dhivya</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti"></script>
+
+<script>
+let step = 0;
+const journey = [
+  `<h2>✨ Dear Dhivya Shree KR ✨</h2><p>2026 begins with your smile. And trust me… your smile is enough to light up any year ☕</p>`,
+  `<div class='card'><h3>☕ Coffee lover spotted!</h3><p>May your days be as warm as your coffee and as sweet as your heart.</p><div class='coffee'></div></div>`,
+  `<div class='card'><h3>🔥 Mass + Class = AJITH</h3><p>Your vibe is like him — silent, strong, stylish, unforgettable.</p></div>`,
+  `<div class='card'><h3>🏏 Raina fan energy!</h3><p>May your 2026 be full of comebacks, confidence and winning moments.</p></div>`,
+  `<p>You think no one is for you?</p><h3>Wrong.</h3><p>Your brother <b>Balakrishnan</b> will always stand with you. Today. Tomorrow. Forever.</p>`,
+  `<div class='card'><h3>Amsterdam Dream ✈</h3><p>One day we’ll sip coffee there together, watching the world move slowly like your favorite city canals.</p><img class='ams' src='https://cdn-icons-png.flaticon.com/512/197/197441.png' width='60'/></div>`,
+  `<h3>You think you're a burden?</h3><p>Let me fix that thought for you…</p>`,
+  `<div class='finale'><h2>💫 You are my Lucky Charm</h2><p>The soul of our home. The softest heart. The cutest smile. My forever favorite human 🌟</p></div>`
+];
+
+function next(){
+  if(step < journey.length){
+    confetti();
+    document.getElementById("content").innerHTML = journey[step];
+    step++;
+  } else {
+    document.getElementById("quiz").style.display = "block";
+    document.getElementById("btn").style.display = "none";
+  }
+}
+
+function checkQuiz(){
+  let ans = document.getElementById("qans").value.toLowerCase();
+  document.getElementById("qres").innerHTML = ans.includes("coffee") ? 
+  "Correct ☕ + you know yourself well 😌<br>2026 will treat you gently!" :
+  "Hmm not exactly, but your heart already has the right answers ❤️";
+}
+
+function showRapid(){
+  document.getElementById("rapid").innerHTML =
+  "☕ Coffee • 🎬 Ajith • 🏏 Raina • 🌍 Amsterdam • 💖 Soulful • 🌟 Lucky Charm<br>Mix them all — that’s YOU, Dhivya!";
+}
+
+</script>
+
+<style>
+body{
+  font-family: 'Poppins', sans-serif;
+  background: white;
+  text-align:center;
+  padding:30px;
+  color:#111;
+  transition:0.4s;
+}
+
+button{
+  padding:14px 28px;
+  font-size:18px;
+  border-radius:8px;
+  border:1.5px solid black;
+  background:white;
+  cursor:pointer;
+  margin-top:20px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+.card{
+  border:1px solid #ddd;
+  border-radius:12px;
+  padding:20px;
+  width:80%;
+  max-width:360px;
+  margin:20px auto;
+  box-shadow:0 2px 10px rgba(0,0,0,0.06);
+  animation:fade 0.6s ease-in-out;
+}
+
+.coffee{
+  width:40px;
+  height:40px;
+  margin:10px auto;
+  background:url('https://cdn-icons-png.flaticon.com/512/924/924514.png');
+  background-size:cover;
+  position:relative;
+}
+
+.coffee::after{
+  content:'';
+  width:6px;
+  height:12px;
+  background:#8B5E3C;
+  position:absolute;
+  top:-14px;
+  left:50%;
+  border-radius:4px;
+  animation:steam 1.5s infinite ease-in-out;
+  opacity:0.6;
+}
+
+.ams{
+  animation:float 2s infinite ease-in-out alternate;
+}
+
+.finale{
+  animation:zoom 0.7s ease;
+  margin-top:40px;
+}
+
+#quiz{
+  display:none;
+  margin-top:50px;
+  animation:fade 0.8s;
+}
+
+#rapid{
+  margin-top:25px;
+  font-size:17px;
+  line-height:1.6;
+  animation:fade 0.5s;
+}
+
+.ams{filter:grayscale(0.2);}
+
+@keyframes steam{
+  0%{transform:translateY(0); opacity:0.6;}
+  50%{transform:translateY(-6px); opacity:0.3;}
+  100%{transform:translateY(-12px); opacity:0;}
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-8px);}
+}
+
+@keyframes zoom{
+  0%{transform:scale(0.5); opacity:0;}
+  100%{transform:scale(1); opacity:1;}
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes zoom{
+  from{transform:scale(0.4);}
+  to{transform:scale(1);}
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes zoom{
+  from{transform:scale(0.6); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-6px);}
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+<h1>🎆 Happy New Year, Dhivya 🎆</h1>
+<p>Tap through your New Year surprise 👇</p>
+
+<button id="btn" onclick="next()">Next Surprise</button>
+
+<div id="content"></div>
+
+<div id="quiz">
+  <h2>Quick Quiz for my Sis 💫</h2>
+  <p>What will be your fuel for 2026?</p>
+  <input id="qans" placeholder="Type answer..." style="padding:10px;width:240px;border:1px solid #ccc;border-radius:6px;"/>
+  <br><br>
+  <button onclick="checkQuiz()">Submit</button>
+  <div id="qres"></div>
+
+  <br><br>
+  <button onclick="showRapid()">Show My Vibe</button>
+  <div id="rapid"></div>
+
+  <br><br>
+  <button onclick="showRapid()">Rapid Fire Identity</button>
+  <div id="rapid"></div>
+
+  <br><br>
+  <button onclick="showRapid()">Your 2026 Vibe</button>
+  <div id="rapid"></div>
+
+  <br><br>
+  <button onclick="showRapid()">You in 6 Words</button>
+  <div id="rapid"></div>
+
+  <br><br>
+  <button onclick="showRapid()">My Favourite Things About You</button>
+  <div id="rapid"></div>
+
+  <br><br>
+  <button onclick="showRapid()">What You Love Most</button>
+  <div id="rapid"></div>
+
+  <br><br>
+  <button onclick="showRapid()">Dhivya = ❤️</button>
+  <div id="rapid"></div>
+
+  <br><br>
+  <button onclick="showRapid()">Your Lucky Charm Badge</button>
+  <div id="rapid"></div>
+
+  <br><br>
+  <button onclick="showRapid()">Final Message</button>
+  <div id="rapid"></div>
+
+  <br><br>
+  <button onclick="showRapid()">Brother’s Promise</button>
+  <div id="rapid"></div>
+
+  <br><br>
+  <button onclick="showRapid()">Love You Forever</button>
+  <div id="rapid"></div>
+</div>
+
+<script>
+function endConfetti(){
+  confetti({particleCount:120, spread:120});
+  document.body.innerHTML = 
+  "<h1>🌟 2026 will be gentle to you, Dhivya 🌟</h1><p>Because you already make life gentle for everyone around you.<br><br>With love,<br><b>Balakrishnan</b></p>";
+}
+</script>
+
+<br><br>
+<button onclick="endConfetti()">Finale 💖</button>
+
+</body>
+</html>
